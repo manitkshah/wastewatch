@@ -12,6 +12,8 @@ waste and rate problems, and reports savings as de-duplicated ranges. A read-onl
 answers questions about the spend and writes the executive brief. Every fix becomes a proposal that
 a named person approves before it reaches the runbook. WasteWatch itself never touches a cloud account.
 
+[![Watch the 2-minute demo](docs/media/demo-poster.jpg)](docs/media/wastewatch-demo.mp4)
+
 ```console
 $ wastewatch demo
 Generated fictional FOCUS data for AWS, Azure, GCP and OCI in wastewatch-demo/data
@@ -31,6 +33,7 @@ Anomalies to explain: $12,270/month
 | **Status** | v0.1. CLI, Docker image, CI on Python 3.11-3.13, 17 offline tests. |
 | **Measured** | Detectors find **205 of 205** planted problems across 5 synthetic datasets with **0 false positives** on decoys. That's a regression guarantee on synthetic data, [not a real-world accuracy claim](#success-metrics-targets-vs-actuals). |
 | **Safety** | No cloud credentials. No write path. Database locked against file and network access. [Details](SECURITY.md) |
+| **Demo** | [2-minute video](docs/media/wastewatch-demo.mp4): a four-cloud bill analyzed, honest savings, the approval flow, the read-only agent and the evals |
 | **Product docs** | [Decision log](docs/decisions.md) · [Security](SECURITY.md) · [Sample report](examples/sample-report.md) · [Eval results](evals/results/2026-12-11.md) |
 
 ## The problem
