@@ -12,7 +12,7 @@ waste and rate problems, and reports savings as de-duplicated ranges. A read-onl
 answers questions about the spend and writes the executive brief. Every fix becomes a proposal that
 a named person approves before it reaches the runbook. WasteWatch itself never touches a cloud account.
 
-[![Watch the 2-minute demo](docs/media/demo-poster.jpg)](docs/media/wastewatch-demo.mp4)
+[![Watch the 2-minute demo]](https://github.com/user-attachments/assets/015046c5-7a4e-4f90-b55c-e287f27e0253)
 
 ```console
 $ wastewatch demo
