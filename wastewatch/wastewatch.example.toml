@@ -1,0 +1,42 @@
+# WasteWatch configuration. Every threshold and savings assumption the detectors use.
+# Savings ranges are [low, base, high] shares of the affected monthly cost.
+
+required_tags = ["owner", "cost_center", "environment"]
+
+# Idle: average AND peak CPU below these, measured over at least min_util_days.
+idle_avg_cpu = 5.0
+idle_max_cpu = 15.0
+idle_savings = [0.5, 1.0, 1.0]
+
+# Rightsizing: low average AND low peak, but not idle.
+rightsize_avg_cpu = 20.0
+rightsize_max_cpu = 50.0
+rightsize_savings = [0.30, 0.45, 0.50]
+min_util_days = 7
+
+# Commitments: size new commitments to the steady floor of on-demand compute.
+commitment_floor_percentile = 0.10
+commitment_min_daily = 100.0
+commitment_min_days = 14
+commitment_savings = [0.20, 0.30, 0.40]
+unused_commitment_savings = [0.0, 0.50, 1.0]
+
+# Previous-generation instances (regex over instance type text).
+previous_gen_savings = [0.05, 0.10, 0.20]
+previous_gen_patterns = [
+  '\b(m3|m4|c3|c4|r3|r4|t2|i2|d2|x1)\.',
+  'Standard_[A-Z]+\d+s?_v[23]\b',
+  '\bn1-',
+  'VM\.Standard[12]\.',
+]
+
+unattached_savings = [0.80, 1.0, 1.0]
+
+# Anomalies: a day this many standard deviations above the trailing window, and at least this many dollars.
+anomaly_window = 14
+anomaly_z = 4.0
+anomaly_min_excess = 50.0
+
+# Data transfer share of a provider's spend that triggers a finding.
+egress_share_threshold = 0.10
+egress_savings = [0.10, 0.20, 0.35]
